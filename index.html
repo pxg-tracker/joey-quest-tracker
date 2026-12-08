@@ -2870,18 +2870,20 @@ function sageEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&"
 const sagePokemonIds={Scolipede:545,Froslass:478,Heracross:214,Aerodactyl:142,Skarmory:227,Scizor:212,Excadrill:530,Metagross:376,Eelektross:604,Barbaracle:689,Glimmora:970,Electabuzz:125,Baxcalibur:998,Raichu:26,Drampa:780,Abomasnow:460,Dragonite:149,Snorlax:143,Falinks:870,Chimecho:358,Gallade:475,Clefable:36,Hawlucha:701,Alakazam:65,Golisopod:768,Feraligatr:160,Victreebel:71,Starmie:121,Meganium:154,Gyarados:130,Pyroar:668,Dragalge:691,Sharpedo:319,Scovillain:952,Chandelure:609,Absol:359};
 const sageTypeIds={Normal:1,Fighting:2,Flying:3,Poison:4,Ground:5,Rock:6,Bug:7,Ghost:8,Steel:9,Fire:10,Water:11,Grass:12,Electric:13,Psychic:14,Ice:15,Dragon:16,Dark:17,Fairy:18};
 function sageSpecies(name){return name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").replace(/ X$/,"").trim();}
+function sageWikiFile(filename){return "https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(filename).replace(/%20/g,"_");}
 function sageSprite(name){
  const species=sageSpecies(name),id=sagePokemonIds[species]||1;
- const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name);
- const form=isMega?"Mega":isShiny?"Shiny":"";
- const filename=id+"-"+form+" "+species+".png";
- const url="https://wiki.pokexgames.com/index.php/Special:Redirect/file/"+encodeURIComponent(filename).replace(/%20/g,"_");
- return {primary:url,id,form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
+ const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name),padded=String(id).padStart(3,"0"),candidates=[];
+ if(isMega)candidates.push(id+"-Mega "+species+".png",id+" - Mega "+species+".png",padded+"-Mega "+species+".png",padded+" - Mega "+species+".png","Mega "+species+".png");
+ else if(isShiny)candidates.push(id+"-Sh "+species+".png",id+" - Sh "+species+".png",padded+"-Sh "+species+".png",padded+" - Sh "+species+".png",id+"-Shiny "+species+".png",species+" shiny.png");
+ else candidates.push(id+"-"+species+".png",id+" - "+species+".png");
+ return {primary:sageWikiFile(candidates[0]),candidates:candidates.slice(1).map(sageWikiFile),form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
 }
-const sageTypeFiles={Normal:"Normal.png",Fighting:"Fighting.png",Flying:"Flying.png",Poison:"Poison1.png",Ground:"Ground.png",Rock:"Rock.png",Bug:"Bug.png",Ghost:"Ghost.png",Steel:"Steel.png",Fire:"Fire.png",Water:"Water.png",Grass:"Grass.png",Electric:"Electric.png",Psychic:"Psychic.png",Ice:"Ice.png",Dragon:"Dragon.png",Dark:"Dark1.png",Fairy:"Fairy.png"};
+function sageTryNextImage(img){const candidates=JSON.parse(img.dataset.candidates||"[]");if(candidates.length){img.src=candidates.shift();img.dataset.candidates=JSON.stringify(candidates);return;}img.onerror=null;img.style.visibility="hidden";}
+
 function sageTypeMarkup(type){
  const filename=sageTypeFiles[type]||type+".png";
- const url="https://wiki.pokexgames.com/index.php/Special:Redirect/file/"+encodeURIComponent(filename);
+ const url=sageWikiFile(filename);
  return '<span class="sage-type-icon" title="'+type+'"><img src="'+url+'" alt="'+type+'" loading="lazy" onerror="this.style.display=\'none\'"><small>'+type+'</small></span>';
 }
 function sageOptionMarkup(key,options,disabled){
@@ -2896,7 +2898,7 @@ function sageSaveOptions(editor){
 }
 function renderSages(){
  const root=document.getElementById("sageRoster");if(!root)return;
- root.innerHTML=sageChapter2.map((sage,index)=>'<section class="sage-card"><header class="sage-card-head"><div class="sage-card-title"><span class="sage-number">'+String(index+1).padStart(2,"0")+'</span><div><h2>'+sage.name+'</h2><small>6 Pokémon utilizados</small></div></div><a class="sage-wiki" href="https://wiki.pokexgames.com/The_Rainbow_Hero_-_Capitulo_2#'+sage.anchor+'" target="_blank" rel="noopener noreferrer">Ver Sage en la Wiki ↗</a></header><div class="sage-table-wrap"><table class="sage-table"><thead><tr><th>Pokémon</th><th>Elemento</th><th>Efectivo contra</th><th>Tus alternativas</th></tr></thead><tbody>'+sage.pokemon.map((p,i)=>{const key="sage-options:"+sage.id+":"+i;const options=profiles[activeProfile]?.[key]||"";const sprite=sageSprite(p[0]);return '<tr><td><div class="sage-pokemon"><div class="sage-art"><img src="'+sprite.primary+'" data-fallback="'+sprite.fallback+'" alt="'+sageEscape(p[0])+'" loading="lazy" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.dataset.fallback=\'\';}else{this.style.visibility=\'hidden\';}"><span class="sage-form-tag '+sprite.form.toLowerCase()+'">'+sprite.form+'</span></div><strong>'+sageEscape(p[0])+'</strong></div></td><td><div class="sage-types">'+p[1].map(sageTypeMarkup).join("")+'</div></td><td><div class="sage-counters">'+(p[2].length?p[2].map(sageTypeMarkup).join(""):'<span class="sage-counter">—</span>')+'</div></td><td>'+sageOptionMarkup(key,options,!canWrite)+'</td></tr>';}).join("")+'</tbody></table></div></section>').join("");
+ root.innerHTML=sageChapter2.map((sage,index)=>'<section class="sage-card"><header class="sage-card-head"><div class="sage-card-title"><span class="sage-number">'+String(index+1).padStart(2,"0")+'</span><div><h2>'+sage.name+'</h2><small>6 Pokémon utilizados</small></div></div><a class="sage-wiki" href="https://wiki.pokexgames.com/The_Rainbow_Hero_-_Capitulo_2#'+sage.anchor+'" target="_blank" rel="noopener noreferrer">Ver Sage en la Wiki ↗</a></header><div class="sage-table-wrap"><table class="sage-table"><thead><tr><th>Pokémon</th><th>Elemento</th><th>Efectivo contra</th><th>Tus alternativas</th></tr></thead><tbody>'+sage.pokemon.map((p,i)=>{const key="sage-options:"+sage.id+":"+i;const options=profiles[activeProfile]?.[key]||"";const sprite=sageSprite(p[0]);return '<tr><td><div class="sage-pokemon"><div class="sage-art"><img src="'+sprite.primary+'" data-candidates="'+sageEscape(JSON.stringify(sprite.candidates))+'" alt="'+sageEscape(p[0])+'" loading="lazy" onerror="sageTryNextImage(this)"><span class="sage-form-tag '+sprite.form.toLowerCase()+'">'+sprite.form+'</span></div><strong>'+sageEscape(p[0])+'</strong></div></td><td><div class="sage-types">'+p[1].map(sageTypeMarkup).join("")+'</div></td><td><div class="sage-counters">'+(p[2].length?p[2].map(sageTypeMarkup).join(""):'<span class="sage-counter">—</span>')+'</div></td><td>'+sageOptionMarkup(key,options,!canWrite)+'</td></tr>';}).join("")+'</tbody></table></div></section>').join("");
  root.querySelectorAll("[data-sage-editor]").forEach(editor=>{
   const input=editor.querySelector("[data-sage-input]");
   const add=()=>{if(!canWrite)return;const value=input.value.trim();if(!value)return;const chips=editor.querySelector("[data-sage-chips]");const chip=document.createElement("span");chip.className="sage-option-chip";chip.append(document.createTextNode(value));const remove=document.createElement("button");remove.type="button";remove.textContent="×";remove.setAttribute("aria-label","Quitar "+value);remove.addEventListener("click",()=>{chip.remove();sageSaveOptions(editor);});chip.append(remove);chips.append(chip);input.value="";sageSaveOptions(editor);};
