@@ -3408,6 +3408,15 @@ function runTrackerIntegrityChecks(){
  const recipeItems=[...chosenShipCrafts,...chosenOutfitCrafts].flatMap(g=>g.recipes.flatMap(r=>r.items));
  check("Chosen One: cantidades válidas",recipeItems.every(item=>!!chosenComponentRequired(item)&&chosenComponentRequired(item).amount>0));
  check("Rotación: ancla válida",Number.isFinite(ROTATION_ANCHOR)&&new Date(ROTATION_ANCHOR).toISOString()==="2026-10-16T10:40:00.000Z");
+ 
+ const sageIds=[...document.querySelectorAll("[id]")].map(el=>el.id);
+ check("HTML: IDs únicos",new Set(sageIds).size===sageIds.length);
+ check("HTML: panel Chosen One único",document.querySelectorAll("#panelChosen").length===1);
+ check("Sage: seis NPC con seis Pokémon",sageChapter2.length===6&&sageChapter2.every(sage=>sage.pokemon.length===6));
+ check("Sage: mapeo de especies completo",sageChapter2.every(sage=>sage.pokemon.every(p=>!!sagePokemonIds[sageSpecies(p[0])]))); 
+ check("Sage: archivos de los 18 tipos",Object.keys(sageTypeFiles).length===18&&sageChapter2.every(sage=>sage.pokemon.every(p=>p[1].concat(p[2]).every(type=>!!sageTypeFiles[type]))));
+ const raichuX=sageSprite("Mega Raichu X*");
+ check("Sage: variante Mega Raichu X",raichuX.form==="MEGA"&&decodeURIComponent(raichuX.primary).includes("026-Mega_Raichu_X.png"));
  return checks;
 }
 refreshProfileSelect();
