@@ -2869,11 +2869,11 @@ function sageSprite(name){
  const species=sageSpecies(name),id=sagePokemonIds[species]||1;
  const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name);
  const wikiName=(isMega?"Mega_":isShiny?"Shiny_":"")+species.replace(/ /g,"_")+".png";
- return {primary:"https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(wikiName),fallback:isShiny?"https://img.pokemondb.net/sprites/home/shiny/2x/"+species.toLowerCase().replace(/ /g,"-")+".png":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png",id,form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
+ return {primary:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png",fallback:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/"+id+".png",id,form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
 }
 function sageTypeMarkup(type){
  const id=sageTypeIds[type];
- return '<span class="sage-type-icon" title="'+type+'"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/types/generation-vi/'+id+'.png" alt=""><small>'+type+'</small></span>';
+ return '<span class="sage-type-icon" title="'+type+'"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-vi/'+id+'.png" alt=""><small>'+type+'</small></span>';
 }
 function sageOptionMarkup(key,options,disabled){
  const values=String(options||"").split(/\n|,/).map(x=>x.trim()).filter(Boolean);
