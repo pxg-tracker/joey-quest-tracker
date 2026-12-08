@@ -2882,6 +2882,8 @@ function sageSprite(name){
 }
 function sageTryNextImage(img){const candidates=JSON.parse(img.dataset.candidates||"[]");if(candidates.length){img.src=candidates.shift();img.dataset.candidates=JSON.stringify(candidates);return;}img.onerror=null;img.style.visibility="hidden";}
 
+const sageTypeFiles={Normal:"Normal1.png",Fighting:"Fighting.png",Flying:"Flying.png",Poison:"Poison1.png",Ground:"Ground.png",Rock:"Rock.png",Bug:"Bug.png",Ghost:"Ghost1.png",Steel:"Steel.png",Fire:"Fire.png",Water:"Water.png",Grass:"Grass.png",Electric:"Electric.png",Psychic:"Psychic.png",Ice:"Ice.png",Dragon:"Dragon.png",Dark:"Dark1.png",Fairy:"Fairy.png"};
+
 function sageTypeMarkup(type){
  const filename=sageTypeFiles[type]||type+".png";
  const url=sageWikiFile(filename);
