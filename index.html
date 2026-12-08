@@ -2872,9 +2872,10 @@ const sageTypeIds={Normal:1,Fighting:2,Flying:3,Poison:4,Ground:5,Rock:6,Bug:7,G
 function sageSpecies(name){return name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").replace(/ X$/,"").trim();}
 function sageWikiFile(filename){return "https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(filename).replace(/%20/g,"_");}
 function sageSprite(name){
- const species=sageSpecies(name),id=sagePokemonIds[species]||1;
+ const rawSpecies=name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").trim();
+ const species=rawSpecies.replace(/ X$/,""),id=sagePokemonIds[species]||1;
  const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name),padded=String(id).padStart(3,"0"),candidates=[];
- if(isMega)candidates.push(id+"-Mega "+species+".png",id+" - Mega "+species+".png",padded+"-Mega "+species+".png",padded+" - Mega "+species+".png","Mega "+species+".png");
+ if(isMega)candidates.push(padded+"-Mega "+rawSpecies+".png",id+"-Mega "+rawSpecies+".png",id+" - Mega "+rawSpecies+".png",padded+" - Mega "+rawSpecies+".png","Mega "+rawSpecies+".png");
  else if(isShiny)candidates.push(id+"-Sh "+species+".png",id+" - Sh "+species+".png",padded+"-Sh "+species+".png",padded+" - Sh "+species+".png",id+"-Shiny "+species+".png",species+" shiny.png");
  else candidates.push(id+"-"+species+".png",id+" - "+species+".png");
  return {primary:sageWikiFile(candidates[0]),candidates:candidates.slice(1).map(sageWikiFile),form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
