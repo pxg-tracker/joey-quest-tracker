@@ -2876,13 +2876,13 @@ function sageTypeMarkup(type){
  return '<span class="sage-type-icon" title="'+type+'"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/types/generation-vi/'+id+'.png" alt=""><small>'+type+'</small></span>';
 }
 function sageOptionMarkup(key,options,disabled){
- const values=String(options||"").split(/\\n|,/).map(x=>x.trim()).filter(Boolean);
+ const values=String(options||"").split(/\n|,/).map(x=>x.trim()).filter(Boolean);
  return '<div class="sage-option-editor" data-sage-editor="'+key+'"><div class="sage-option-chips" data-sage-chips>'+values.map((v,i)=>'<span class="sage-option-chip">'+sageEscape(v)+'<button type="button" data-remove-option="'+i+'" aria-label="Quitar '+sageEscape(v)+'" '+(disabled?'disabled':'')+'>×</button></span>').join("")+'</div><div class="sage-option-entry"><input type="text" data-sage-input placeholder="Nombre del Pokémon…" '+(disabled?'disabled':'')+'><button type="button" data-add-option '+(disabled?'disabled':'')+'>Añadir</button></div><small class="sage-options-hint">Agrega varias alternativas; puedes quitarlas individualmente.</small></div>';
 }
 function sageSaveOptions(editor){
  const key=editor.dataset.sageEditor;
  const values=[...editor.querySelectorAll(".sage-option-chip")].map(chip=>chip.firstChild.textContent.trim()).filter(Boolean);
- profiles[activeProfile][key]=values.join("\\n");
+ profiles[activeProfile][key]=values.join("\n");
  save();
 }
 function renderSages(){
