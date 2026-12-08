@@ -2526,9 +2526,9 @@ const mountainRouteSteps=[
  {id:"juniper",title:"Hablar con Harper / Juniper e iniciar la espera",description:"La guía indica una espera de 20 horas. El tracker solo permite registrar manualmente el paso."},
  {id:"wait",title:"Completar la espera de 20 horas",description:"Vuelve con el NPC cuando haya terminado el tiempo requerido y confirma el estado de la misión."},
  {id:"golden-keys",title:"Reunir 20 Golden Keys",description:"Registra las unidades que ya tienes para visualizar las que faltan.",materials:[["Golden Keys",20]]},
- {id:"powered-device",title:"Fabricar / reunir el Powered Device",description:"Componentes indicados en la guía consultada; confirma cantidades y receta vigentes antes de craftear.",materials:[["Titanium Imam",3],["Boost Stone",50],["Zap",100],["Tech Ball",10],["Metal Stone",50],["Cyber Cube",10],["Dawn Stone",5],["Shiny Stone",1],["Crystal Stone",20],["Ancient Stone",20]]},
+ {id:"powered-device",title:"Fabricar / reunir el Powered Device",description:"Componentes indicados en la guía consultada; confirma cantidades y receta vigentes antes de craftear.",materials:[["Titanium Imam",3],["Boost Stone",30],["Zap",100],["Tech Ball",10],["Metal Stone",20],["Cyber Cube",10],["Dawn Stone",5],["Shiny Stone",1],["Crystal Stone",20],["Ancient Stone",20]]},
  {id:"supreme-key",title:"Conseguir la Supreme Dimensional Zone Key",description:"Verifica que las Golden Keys y el Powered Device estén listos y completa el paso final según la Wiki."},
- {id:"mecha-outfit",title:"Revisar recompensa / Mecha Outfit",description:"Paso opcional de seguimiento: confirma los requisitos y la recompensa final en la Wiki; no es necesario marcarlo para contar la llave como conseguida."}
+ {id:"mecha-outfit",title:"Preparar y equipar la Mecha Outfit",description:"Requisito obligatorio para ingresar a Dimensional Mountain. Equípala antes de entrar a la instancia."},{id:"mountain-battle",title:"Completar Dimensional Mountain",description:"Derrota 100 Pokémon para llegar al Boss Dragonite. Tiempo límite: 2 horas; máximo 25 Revives y 200 pociones. Recoge las armas del mapa 3 para el combate final."}
 ];
 function mountainRouteKey(key){return "mountain-route:"+key}
 function renderMountainRoute(){
@@ -3418,6 +3418,9 @@ function runTrackerIntegrityChecks(){
  check("Sage: archivos de los 18 tipos",Object.keys(sageTypeFiles).length===18&&sageChapter2.every(sage=>sage.pokemon.every(p=>p[1].concat(p[2]).every(type=>!!sageTypeFiles[type]))));
  const raichuX=sageSprite("Mega Raichu X*");
  check("Sage: variante Mega Raichu X",raichuX.form==="MEGA"&&decodeURIComponent(raichuX.primary).includes("026-Mega_Raichu_X.png"));
+ const poweredDevice=mountainRouteSteps.find(step=>step.id==="powered-device");
+ check("Mountain: receta Powered Device vigente",poweredDevice?.materials?.map(([name,amount])=>amount).join(",")==="3,30,100,10,20,10,5,1,20,20");
+ check("Mountain: Mecha y dungeon final",mountainRouteSteps.some(step=>step.id==="mecha-outfit")&&mountainRouteSteps.some(step=>step.id==="mountain-battle"));
  return checks;
 }
 refreshProfileSelect();
