@@ -2838,6 +2838,13 @@ const sageChapter2=[
 ["Mega Barbaracle",["Rock","Water"],["Grass","Electric","Fighting","Ground"]],
 ["Mega Glimmora",["Rock","Poison"],["Ground","Water","Psychic","Steel"]],
 ["Shiny Electabuzz",["Electric"],["Ground"]]]},
+{id:"cain",name:"Sage Cain",anchor:"Sage_Cain-0",pokemon:[
+["Mega Pyroar",["Fire","Psychic"],["Water","Fighting","Ground","Rock"]],
+["Mega Dragalge*",["Poison","Dragon"],["Ice","Ground","Dragon"]],
+["Mega Sharpedo",["Water","Dark"],["Grass","Electric","Fighting","Bug","Fairy"]],
+["Mega Scovillain",["Grass","Fire"],["Rock","Poison","Flying"]],
+["Mega Chandelure",["Ghost","Fire"],["Water","Ground","Rock","Ghost","Dark"]],
+["Mega Absol",["Dark"],["Fighting","Bug","Fairy"]]]},
 {id:"ty",name:"Sage Ty",anchor:"Sage_Ty-0",pokemon:[
 ["Mega Baxcalibur",["Dragon","Ice"],["Fighting","Steel","Dragon","Ice","Fairy"]],
 ["Mega Raichu X*",["Electric"],[]],
@@ -2852,13 +2859,6 @@ const sageChapter2=[
 ["Mega Clefable",["Fairy"],["Electric","Ice","Poison","Steel","Rock"]],
 ["Mega Hawlucha",["Fighting","Flying"],["Electric","Ice","Flying","Psychic","Fairy"]],
 ["Shiny Alakazam",["Psychic"],["Bug","Ghost","Dark"]]]},
-{id:"cain",name:"Sage Cain",anchor:"Sage_Cain-0",pokemon:[
-["Mega Pyroar",["Fire","Psychic"],["Water","Fighting","Ground","Rock"]],
-["Mega Dragalge*",["Poison","Dragon"],["Ice","Ground","Dragon"]],
-["Mega Sharpedo",["Water","Dark"],["Grass","Electric","Fighting","Bug","Fairy"]],
-["Mega Scovillain",["Grass","Fire"],["Rock","Poison","Flying"]],
-["Mega Chandelure",["Ghost","Fire"],["Water","Ground","Rock","Ghost","Dark"]],
-["Mega Absol",["Dark"],["Fighting","Bug","Fairy"]]]},
 {id:"masa",name:"Sage Masa",anchor:"Sage_Masa-0",pokemon:[
 ["Mega Golisopod",["Bug","Water"],["Fire"]],
 ["Mega Feraligatr",["Water"],["Electric","Grass"]],
@@ -3420,6 +3420,7 @@ function runTrackerIntegrityChecks(){
  const sageIds=[...document.querySelectorAll("[id]")].map(el=>el.id);
  check("HTML: IDs únicos",new Set(sageIds).size===sageIds.length);
  check("HTML: panel Chosen One único",document.querySelectorAll("#panelChosen").length===1);
+ check("Sage: orden oficial del desafío",sageChapter2.map(sage=>sage.id).join(",")==="yone,chen,cain,ty,lee,masa");
  check("Sage: seis NPC con seis Pokémon",sageChapter2.length===6&&sageChapter2.every(sage=>sage.pokemon.length===6));
  check("Sage: mapeo de especies completo",sageChapter2.every(sage=>sage.pokemon.every(p=>!!sagePokemonIds[sageSpecies(p[0])]))); 
  check("Sage: archivos de los 18 tipos",Object.keys(sageTypeFiles).length===18&&sageChapter2.every(sage=>sage.pokemon.every(p=>p[1].concat(p[2]).every(type=>!!sageTypeFiles[type]))));
