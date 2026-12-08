@@ -2869,7 +2869,7 @@ function sageSprite(name){
  const species=sageSpecies(name),id=sagePokemonIds[species]||1;
  const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name);
  const wikiName=(isMega?"Mega_":isShiny?"Shiny_":"")+species.replace(/ /g,"_")+".png";
- return {primary:"https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(wikiName),fallback:"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+(isShiny?id+"-shiny":id)+".png",id,form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
+ return {primary:"https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(wikiName),fallback:isShiny?"https://img.pokemondb.net/sprites/home/shiny/2x/"+species.toLowerCase().replace(/ /g,"-")+".png":"https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png",id,form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
 }
 function sageTypeMarkup(type){
  const id=sageTypeIds[type];
