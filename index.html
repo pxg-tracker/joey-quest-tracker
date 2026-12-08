@@ -2869,10 +2869,10 @@ const sageChapter2=[
 function sageEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 const sagePokemonIds={Scolipede:545,Froslass:478,Heracross:214,Aerodactyl:142,Skarmory:227,Scizor:212,Excadrill:530,Metagross:376,Eelektross:604,Barbaracle:689,Glimmora:970,Electabuzz:125,Baxcalibur:998,Raichu:26,Drampa:780,Abomasnow:460,Dragonite:149,Snorlax:143,Falinks:870,Chimecho:358,Gallade:475,Clefable:36,Hawlucha:701,Alakazam:65,Golisopod:768,Feraligatr:160,Victreebel:71,Starmie:121,Meganium:154,Gyarados:130,Pyroar:668,Dragalge:691,Sharpedo:319,Scovillain:952,Chandelure:609,Absol:359};
 const sageTypeIds={Normal:1,Fighting:2,Flying:3,Poison:4,Ground:5,Rock:6,Bug:7,Ghost:8,Steel:9,Fire:10,Water:11,Grass:12,Electric:13,Psychic:14,Ice:15,Dragon:16,Dark:17,Fairy:18};
-function sageSpecies(name){return name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").replace(/ X$/,"").trim();}
+function sageSpecies(name){return name.replace(/^(Mega|Shiny) /,"").replace(/\*$/,"").replace(/ X$/,"").trim();}
 function sageWikiFile(filename){return "https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(filename).replace(/%20/g,"_");}
 function sageSprite(name){
- const rawSpecies=name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").trim();
+ const rawSpecies=name.replace(/^(Mega|Shiny) /,"").replace(/\*$/,"").trim();
  const species=rawSpecies.replace(/ X$/,""),id=sagePokemonIds[species]||1;
  const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name),padded=String(id).padStart(3,"0"),candidates=[];
  if(isMega)candidates.push(padded+"-Mega "+rawSpecies+".png",id+"-Mega "+rawSpecies+".png",id+" - Mega "+rawSpecies+".png",padded+" - Mega "+rawSpecies+".png","Mega "+rawSpecies+".png");
