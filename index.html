@@ -2872,19 +2872,41 @@ const sagePokemonIds={Scolipede:545,Froslass:478,Heracross:214,Aerodactyl:142,Sk
 const sageTypeIds={Normal:1,Fighting:2,Flying:3,Poison:4,Ground:5,Rock:6,Bug:7,Ghost:8,Steel:9,Fire:10,Water:11,Grass:12,Electric:13,Psychic:14,Ice:15,Dragon:16,Dark:17,Fairy:18};
 function sageSpecies(name){return name.replace(/^(Mega|Shiny) /,"").replace(/\*$/,"").replace(/ X$/,"").trim();}
 function sageWikiFile(filename){return "https://wiki.pokexgames.com/index.php?title=Special:FilePath/"+encodeURIComponent(filename).replace(/%20/g,"_");}
+const sageMegaImageUrls={
+ Scolipede:"https://wiki.pokexgames.com/images/8/85/545-Mega_Scolipede.png",
+ Froslass:"https://wiki.pokexgames.com/images/3/34/478_-_Mega_Froslass.png",
+ Barbaracle:"https://wiki.pokexgames.com/images/7/78/689-Mega_Barbaracle.png",
+ Glimmora:"https://wiki.pokexgames.com/images/3/3e/970-Mega_Glimmora.png",
+ Pyroar:"https://wiki.pokexgames.com/images/3/3e/668-Mega_Pyroar.png",
+ Dragalge:"https://wiki.pokexgames.com/images/d/df/691-Mega_Dragalge.png",
+ Sharpedo:"https://wiki.pokexgames.com/images/b/b2/319-Mega_Sharpedo.png",
+ Scovillain:"https://wiki.pokexgames.com/images/5/5d/952-Mega_Scovillain.png",
+ Baxcalibur:"https://wiki.pokexgames.com/images/e/e0/998-Mega_Baxcalibur.png",
+ Raichu:"https://wiki.pokexgames.com/images/1/19/026-Mega_Raichu_X.png",
+ Drampa:"https://wiki.pokexgames.com/images/8/8b/780-Mega_Drampa.png",
+ Falinks:"https://wiki.pokexgames.com/images/3/31/870-Mega_Falinks.png",
+ Chimecho:"https://wiki.pokexgames.com/images/9/96/358-Mega_Chimecho.png",
+ Gallade:"https://wiki.pokexgames.com/images/1/1e/475-Mega_Gallade.png",
+ Golisopod:"https://wiki.pokexgames.com/images/b/b0/768-Mega_Golisopod.png",
+ Feraligatr:"https://wiki.pokexgames.com/images/c/c7/160_-_Mega_Feraligatr.png",
+ Victreebel:"https://wiki.pokexgames.com/images/a/a5/071_-_Mega_Victreebel.png",
+ Starmie:"https://wiki.pokexgames.com/images/2/2c/121_-_Mega_Starmie.png",
+ Meganium:"https://wiki.pokexgames.com/images/c/c6/154_-_Mega_Meganium.png",
+ Hawlucha:"https://wiki.pokexgames.com/images/b/b1/701-Mega_Hawlucha.png"
+};
 function sageSprite(name){
- const rawSpecies=name.replace(/^(Mega|Shiny) /,"").replace(/\*$/,"").trim();
+ const rawSpecies=name.replace(/^(Mega|Shiny) /,"").replace(/\\*$/,"").trim();
  const species=rawSpecies.replace(/ X$/,""),id=sagePokemonIds[species]||1;
  const isShiny=/^Shiny /.test(name),isMega=/^Mega /.test(name);
  const slug=species.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+ const officialBase="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+id+".png";
+ const officialShiny="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/"+id+".png";
  const showdownBase="https://play.pokemonshowdown.com/sprites/home/"+slug+".png";
  const showdownMega="https://play.pokemonshowdown.com/sprites/home/"+slug+"-mega.png";
  const showdownShiny="https://play.pokemonshowdown.com/sprites/home-shiny/"+slug+".png";
- const pokeApi="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/"+(isShiny?"shiny/":"")+id+".png";
- const wikiNames=isMega?[String(id).padStart(3,"0")+"-Mega "+rawSpecies+".png",id+"-Mega "+rawSpecies+".png",id+" - Mega "+rawSpecies+".png",String(id).padStart(3,"0")+" - Mega "+rawSpecies+".png","Mega "+rawSpecies+".png"]:[id+"-Sh "+species+".png",id+" - Sh "+species+".png",String(id).padStart(3,"0")+"-Sh "+species+".png",id+"-Shiny "+species+".png",species+" shiny.png"];
- const wikiFallback=wikiNames.map(sageWikiFile);
- const primary=isMega?showdownMega:isShiny?showdownShiny:showdownBase;
- const candidates=isMega?[...wikiFallback,showdownBase,pokeApi]:isShiny?[pokeApi,showdownBase,...wikiFallback]:[pokeApi,...wikiFallback];
+ const wikiMega=sageMegaImageUrls[species];
+ const primary=isMega?(wikiMega||showdownMega):(isShiny?officialShiny:officialBase);
+ const candidates=isMega?[showdownMega,officialBase,showdownBase]:isShiny?[showdownShiny,officialBase,showdownBase]:[showdownBase];
  return {primary,candidates:[...new Set(candidates.filter(url=>url!==primary))],form:isMega?"MEGA":isShiny?"SHINY":"NORMAL"};
 }
 function sageTryNextImage(img){const candidates=JSON.parse(img.dataset.candidates||"[]");if(candidates.length){img.src=candidates.shift();img.dataset.candidates=JSON.stringify(candidates);return;}img.onerror=null;img.style.visibility="hidden";}
