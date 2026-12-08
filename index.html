@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>PXG Mission Tracker · diagnóstico 2026-11-01-G</title>
+<title>PXG Mission Tracker · 2026-12-08-A</title>
 <style>
 :root{--bg:#10131d;--panel:#191e2c;--panel2:#20283a;--text:#f2f5fb;--muted:#aab4c7;--line:#30394e;--accent:#9be564;--accent2:#7ed8d0;--warn:#ffd166}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1b2940 0,#10131d 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -2206,7 +2206,7 @@ button:focus-visible,.tab:focus-visible,.rotation-week-card:focus-visible,select
 <section class="hero">
 <div class="kicker">PokeXGames · misión de capturas</div>
 <h1>PXG Mission Tracker</h1>
-<p id="buildStamp" style="font-size:11px;color:var(--muted);margin-top:6px">Diagnóstico de versión: 2026-11-01-G · esperando respuesta de Firebase…</p>
+<p id="buildStamp" style="font-size:11px;color:var(--muted);margin-top:6px">Diagnóstico de versión: 2026-12-08-A · esperando respuesta de Firebase…</p>
 <script>
 (function(){
  window.addEventListener("error",function(event){
@@ -2214,19 +2214,19 @@ button:focus-visible,.tab:focus-visible,.rotation-week-card:focus-visible,select
   if(!el)return;
   const message=event.message||event.error?.message||"Error JavaScript sin detalle";
   const where=event.lineno?(" · línea "+event.lineno+(event.colno?":"+event.colno:"")):"";
-  el.textContent="Diagnóstico de versión: 2026-11-01-G · ERROR JAVASCRIPT: "+message+where;
+  el.textContent="Diagnóstico de versión: 2026-12-08-A · ERROR JAVASCRIPT: "+message+where;
  },true);
  window.addEventListener("unhandledrejection",function(event){
   const el=document.getElementById("buildStamp");
   if(!el)return;
   const reason=event.reason?.message||String(event.reason||"Rechazo de promesa sin detalle");
-  el.textContent="Diagnóstico de versión: 2026-11-01-G · ERROR DE INICIO: "+reason;
+  el.textContent="Diagnóstico de versión: 2026-12-08-A · ERROR DE INICIO: "+reason;
  });
  const started=Date.now();
  setTimeout(function(){
   const el=document.getElementById("buildStamp");
   if(!el||!el.textContent.includes("esperando respuesta de Firebase"))return;
-  el.textContent="Diagnóstico de versión: 2026-11-01-G · el módulo principal no llegó a iniciar Firebase en 12 s. Comprueba carga de scripts/conexión.";
+  el.textContent="Diagnóstico de versión: 2026-12-08-A · el módulo principal no llegó a iniciar Firebase en 12 s. Comprueba carga de scripts/conexión.";
  },12000);
 })();
 </script>
@@ -2298,7 +2298,7 @@ button:focus-visible,.tab:focus-visible,.rotation-week-card:focus-visible,select
  <div class="sage-toolbar"><span>CAPÍTULO 2 · EQUIPOS DE LOS SAGE</span><a href="https://wiki.pokexgames.com/The_Rainbow_Hero_-_Capitulo_2" target="_blank" rel="noopener noreferrer">Abrir guía completa ↗</a></div>
  <div id="sageRoster" class="sage-roster"></div>
 </section>
-<section class="mission-panel" id="panelChosen"<section class="mission-panel" id="panelChosen" hidden><div class="chosen-hero"><div class="kicker" style="color:#d7b6ff">MISIÓN LEGENDARIA · 5 CAPÍTULOS</div><h1>The Chosen One Quest</h1><p>Checklist paso a paso, materiales y preparación de combates. El progreso se guarda en el perfil activo y usa la sincronización existente.</p><div class="chosen-stats"><div class="chosen-stat"><strong id="chosenTasksStat">0/0</strong><span class="chosen-muted">Tareas completadas</span><div class="chosen-bar"><span id="chosenTasksBar"></span></div></div><div class="chosen-stat"><strong id="chosenChaptersStat">0/5</strong><span class="chosen-muted">Capítulos completados</span><div class="chosen-bar"><span id="chosenChaptersBar"></span></div></div><div class="chosen-stat"><strong id="chosenCraftStat">0/0</strong><span class="chosen-muted">Crafteos listos</span><div class="chosen-bar"><span id="chosenCraftBar"></span></div></div></div></div><div class="chosen-tools"><input id="chosenSearch" type="search" placeholder="Buscar tarea o material…"><select id="chosenFilter"><option value="all">Todas las tareas</option><option value="pending">Solo pendientes</option><option value="done">Solo completadas</option></select><button type="button" id="chosenExpand">Expandir</button><button type="button" id="chosenCollapse">Contraer</button></div><p class="chosen-muted">Los cambios se guardan por perfil. La edición requiere una cuenta autorizada; los demás perfiles mantienen acceso de consulta.</p><div id="chosenChapters"></div><h2 class="chosen-section-title">Ruta de crafteo · acceso a la nave</h2><p class="chosen-muted">Objeto principal → componentes → materiales base. Marca cada objeto como listo cuando ya lo tengas fabricado o reunido. Profesiones/rangos se indican solo cuando la wiki lo permite confirmar.</p><div id="chosenShipCrafts"></div><h2 class="chosen-section-title">Ruta de crafteo · trajes de los guardianes</h2><p class="chosen-muted">Las telas y los trajes se fabrican en la Mystical Tailoring Machine. Las recetas de tela consumen 300 esencias; cada traje consume 30 telas y 500 esencias adicionales, además de otros materiales.</p><div id="chosenOutfitCrafts"></div><h2 class="chosen-section-title">Inventario compartido de materiales</h2><p class="chosen-muted">Consolida los materiales cuantificados de las recetas de la nave y los trajes. Registra aquí cuánto tienes en total: una misma materia prima se cuenta una sola vez en el resumen, aunque aparezca en varias recetas.</p><div id="chosenMaterialInventory"></div><h2 class="chosen-section-title">Preparación de combates y mazmorras</h2><div id="chosenTips" class="chosen-tips"></div><div class="footer"><a href="https://wiki.pokexgames.com/index.php/The_Chosen_One_Quest_ESP" target="_blank" rel="noopener" style="color:var(--accent2);padding:10px">Abrir índice oficial de la quest ↗</a></div></section>
+<section class="mission-panel" id="panelChosen" hidden><div class="chosen-hero"><div class="kicker" style="color:#d7b6ff">MISIÓN LEGENDARIA · 5 CAPÍTULOS</div><h1>The Chosen One Quest</h1><p>Checklist paso a paso, materiales y preparación de combates. El progreso se guarda en el perfil activo y usa la sincronización existente.</p><div class="chosen-stats"><div class="chosen-stat"><strong id="chosenTasksStat">0/0</strong><span class="chosen-muted">Tareas completadas</span><div class="chosen-bar"><span id="chosenTasksBar"></span></div></div><div class="chosen-stat"><strong id="chosenChaptersStat">0/5</strong><span class="chosen-muted">Capítulos completados</span><div class="chosen-bar"><span id="chosenChaptersBar"></span></div></div><div class="chosen-stat"><strong id="chosenCraftStat">0/0</strong><span class="chosen-muted">Crafteos listos</span><div class="chosen-bar"><span id="chosenCraftBar"></span></div></div></div></div><div class="chosen-tools"><input id="chosenSearch" type="search" placeholder="Buscar tarea o material…"><select id="chosenFilter"><option value="all">Todas las tareas</option><option value="pending">Solo pendientes</option><option value="done">Solo completadas</option></select><button type="button" id="chosenExpand">Expandir</button><button type="button" id="chosenCollapse">Contraer</button></div><p class="chosen-muted">Los cambios se guardan por perfil. La edición requiere una cuenta autorizada; los demás perfiles mantienen acceso de consulta.</p><div id="chosenChapters"></div><h2 class="chosen-section-title">Ruta de crafteo · acceso a la nave</h2><p class="chosen-muted">Objeto principal → componentes → materiales base. Marca cada objeto como listo cuando ya lo tengas fabricado o reunido. Profesiones/rangos se indican solo cuando la wiki lo permite confirmar.</p><div id="chosenShipCrafts"></div><h2 class="chosen-section-title">Ruta de crafteo · trajes de los guardianes</h2><p class="chosen-muted">Las telas y los trajes se fabrican en la Mystical Tailoring Machine. Las recetas de tela consumen 300 esencias; cada traje consume 30 telas y 500 esencias adicionales, además de otros materiales.</p><div id="chosenOutfitCrafts"></div><h2 class="chosen-section-title">Inventario compartido de materiales</h2><p class="chosen-muted">Consolida los materiales cuantificados de las recetas de la nave y los trajes. Registra aquí cuánto tienes en total: una misma materia prima se cuenta una sola vez en el resumen, aunque aparezca en varias recetas.</p><div id="chosenMaterialInventory"></div><h2 class="chosen-section-title">Preparación de combates y mazmorras</h2><div id="chosenTips" class="chosen-tips"></div><div class="footer"><a href="https://wiki.pokexgames.com/index.php/The_Chosen_One_Quest_ESP" target="_blank" rel="noopener" style="color:var(--accent2);padding:10px">Abrir índice oficial de la quest ↗</a></div></section>
 <div class="footer">
 <button id="expand">Expandir todos</button><button id="collapse">Contraer todos</button><button id="reset">Reiniciar progreso</button>
 <a href="https://wiki.pokexgames.com/Joey_Quest" target="_blank" rel="noopener" style="color:var(--accent2);padding:10px">Abrir wiki oficial ↗</a>
@@ -2319,7 +2319,7 @@ try{
 }catch(moduleError){
  const detail=moduleError?.message||String(moduleError);
  const stamp=document.getElementById("buildStamp");
- if(stamp)stamp.textContent="Diagnóstico de versión: 2026-11-01-G · ERROR AL CARGAR MÓDULOS FIREBASE: "+detail;
+ if(stamp)stamp.textContent="Diagnóstico de versión: 2026-12-08-A · ERROR AL CARGAR MÓDULOS FIREBASE: "+detail;
  const status=document.getElementById("authStatus");
  if(status){status.textContent="No se pudieron cargar los módulos de Firebase. No se modificaron ni borraron datos. Detalle: "+detail;status.hidden=false;status.classList.add("is-error");}
  console.error("No se pudieron cargar los módulos Firebase",moduleError);
@@ -3328,15 +3328,15 @@ const diagnosticStartedAt=Date.now();
 const firebaseReadWatchdog=setTimeout(()=>{
  if(firebaseReadFinished)return;
  const elapsed=Math.round((Date.now()-diagnosticStartedAt)/1000);
- if(diagnosticStamp)diagnosticStamp.textContent="Diagnóstico de versión: 2026-11-01-G · Firebase no respondió tras "+elapsed+" s. Revisando conectividad…";
+ if(diagnosticStamp)diagnosticStamp.textContent="Diagnóstico de versión: 2026-12-08-A · Firebase no respondió tras "+elapsed+" s. Revisando conectividad…";
  setAuthStatus("La página cargó Firebase, pero la lectura de datos aún no terminó. No se han cambiado ni borrado datos.");
 },12000);
 onValue(ref(db,".info/connected"),snapshot=>{
  const connected=snapshot.val()===true;
- if(!firebaseReadFinished&&diagnosticStamp&&diagnosticStamp.textContent.includes("revisando"))diagnosticStamp.textContent="Diagnóstico de versión: 2026-11-01-G · conexión Firebase: "+(connected?"conectada":"sin conexión")+"; esperando datos…";
+ if(!firebaseReadFinished&&diagnosticStamp&&diagnosticStamp.textContent.includes("revisando"))diagnosticStamp.textContent="Diagnóstico de versión: 2026-12-08-A · conexión Firebase: "+(connected?"conectada":"sin conexión")+"; esperando datos…";
 },err=>{
  console.error("No se pudo leer el estado de conexión de Firebase",err);
- if(diagnosticStamp)diagnosticStamp.textContent="Diagnóstico de versión: 2026-11-01-G · error de conectividad Firebase: "+authErrorMessage(err);
+ if(diagnosticStamp)diagnosticStamp.textContent="Diagnóstico de versión: 2026-12-08-A · error de conectividad Firebase: "+authErrorMessage(err);
 });
 let trackerLoadStarted=false;
 function loadTrackerByProfile(){
@@ -3344,10 +3344,10 @@ function loadTrackerByProfile(){
  const finishRead=(cloud,err)=>{
   if(firebaseReadFinished)return;
   firebaseReadFinished=true;clearTimeout(firebaseReadWatchdog);
-  if(err){console.error(err);cloudReady=false;syncSafetyBlocked=true;const stamp=document.getElementById("buildStamp");if(stamp)stamp.textContent="Diagnóstico de versión: 2026-11-01-G · ERROR DE LECTURA DE FIREBASE: "+authErrorMessage(err);setAuthStatus("No se pudo leer Firebase: "+authErrorMessage(err)+". Los cambios no se sincronizarán hasta recuperar la conexión.");return;}
+  if(err){console.error(err);cloudReady=false;syncSafetyBlocked=true;const stamp=document.getElementById("buildStamp");if(stamp)stamp.textContent="Diagnóstico de versión: 2026-12-08-A · ERROR DE LECTURA DE FIREBASE: "+authErrorMessage(err);setAuthStatus("No se pudo leer Firebase: "+authErrorMessage(err)+". Los cambios no se sincronizarán hasta recuperar la conexión.");return;}
   cloudReady=true;cloud.profiles=cloud.profiles||{};cloudHasData=Object.keys(cloud.profiles).length>0;cloudProfileCache=JSON.parse(JSON.stringify(cloud.profiles));
   const stamp=document.getElementById("buildStamp");
-  if(stamp){let profileCount=0,progressCount=0;for(const values of Object.values(cloud.profiles)){if(values&&typeof values==="object"){profileCount++;for(const value of Object.values(values))if(value===true||(typeof value==="number"&&value>0)||(typeof value==="string"&&value.length>0))progressCount++;}}stamp.textContent="Diagnóstico de versión: 2026-11-01-G · Firebase: "+profileCount+" perfiles, "+progressCount+" avances guardados.";}
+  if(stamp){let profileCount=0,progressCount=0;for(const values of Object.values(cloud.profiles)){if(values&&typeof values==="object"){profileCount++;for(const value of Object.values(values))if(value===true||(typeof value==="number"&&value>0)||(typeof value==="string"&&value.length>0))progressCount++;}}stamp.textContent="Diagnóstico de versión: 2026-12-08-A · Firebase: "+profileCount+" perfiles, "+progressCount+" avances guardados.";}
   let local=null;try{local=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
   if(local&&local.profiles&&!localStorage.getItem("pxgTrackerPreCloudBackup")){try{localStorage.setItem("pxgTrackerPreCloudBackup",JSON.stringify(local));}catch(e){}}
   // Firebase es la fuente de verdad cuando ya contiene perfiles. No fusionar booleanos
